@@ -12,9 +12,17 @@ TASK = ("Compare every job post with my CV, rank them from best to worst fit, "
 ICONS = {"step": "🔁", "think": "🧠 THINK", "act": "🔧 ACT", "observe": "👁️ OBSERVE",
          "final": "✅ FINAL", "stop": "⛔ STOP"}
 
-st.set_page_config(page_title="Job Post Matcher Agent", page_icon="🎯", layout="wide")
-st.title("🎯 Job Post Matcher Agent")
-st.caption("Think -> Act -> Observe loop with a human approval gate. Built with Groq.")
+st.set_page_config(page_title="Kareer", page_icon="🧭", layout="centered")
+st.title("🧭 Kareer")
+st.caption("Your CV vs. every job post, ranked. You approve before anything is saved.")
+
+st.markdown("""
+<style>
+#MainMenu, footer, header {visibility: hidden;}
+.block-container {padding-top: 2rem; max-width: 820px;}
+div.stButton > button {border-radius: 10px; font-weight: 600;}
+</style>
+""", unsafe_allow_html=True)
 
 def get_key():
     try:
@@ -50,13 +58,19 @@ ss.setdefault("runs", 0)
 ss.setdefault("saved", None)
 
 def render(ev):
-    label = ICONS.get(ev["type"], "")
-    if ev["type"] == "step":
-        st.markdown(f"**- {ev['text']} -**")
-    elif ev["type"] == "approval":
-        pass
-    else:
-        st.markdown(f"**{label}** {ev['text']}")
+    t, text = ev["type"], ev["text"]
+    if t == "step":
+        st.divider()
+    elif t == "think":
+        st.info(f"🧠 **Think:** {text}")
+    elif t == "act":
+        st.code(f"ACT  {text}", language="python")
+    elif t == "observe":
+        st.caption(f"👁️ Observe: {text[:200]}")
+    elif t == "final":
+        st.success(text)
+    elif t == "stop":
+        st.error(text)
 
 def consume(gen):
     for ev in gen:
@@ -85,7 +99,7 @@ run = ss.run
 if run is not None and run.pending is not None:
     _, name, args = run.pending
     st.warning(f"**Approval need:** the agent wants to run `{name}`.")
-    st,markdown(args.get("ranked_text", ""))
+    st.markdown(args.get("ranked_text", ""))
     c1, c2, _ = st.columns([1, 1, 4])
     decision = None
     if c1.button("✅ Approve"):
