@@ -22,7 +22,7 @@ def get_key():
             return st.secrets["GROQ_API_KEY"]
     except Exception:
         pass
-    return os.getenv("GROQ_API_KEY") or set.session_state.get("user_key", "")
+    return os.getenv("GROQ_API_KEY") or st.session_state.get("user_key", "")
 
 def get_model():
     try:
