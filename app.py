@@ -58,7 +58,10 @@ ss.setdefault("runs", 0)
 ss.setdefault("saved", None)
 
 def render(ev):
-    t, text = ev["type"], ev["text"]
+    t = ev["type"]
+    text = ev.get("text", "")
+    if t == "approval":
+        return          
     if t == "step":
         st.divider()
     elif t == "think":
