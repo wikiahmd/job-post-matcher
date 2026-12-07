@@ -14,7 +14,7 @@ class AgentRun:
         self.tool_functions = tool_functions or agent.TOOL_FUNCTIONS
         self.rate_retries = 0
         self.messages = [{"role": "system", "content": system_prompt or agent.SYSTEM_PROMPT},
-                        {"role": "user", "content": task}]
+                 {"role": "user", "content": task}]
         self.step = 0
         self.seen = set()
         self.queue = []        
@@ -90,15 +90,14 @@ class AgentRun:
             calls = [{"id": t.id, "type": "function",
                       "function": {"name": t.function.name, "arguments": t.function.arguments or "{}"}}
                      for t in msg.tool_calls]
-            # assistant message must be appended BEFORE the tool results
             self.messages.append({"role": "assistant", "content": msg.content or "", "tool_calls": calls})
             self.queue = list(calls)
 
     def _run(self, name, args):
-        if name not in agent.TOOL_FUNCTIONS:
-            return f"ERROR: unknown tool '{name}'. Valid tools: {', '.join(agent.TOOL_FUNCTIONS)}."
+        if name not in self.tool_functions:
+            return f"ERROR: unknown tool '{name}'. Valid tools: {', '.join(self.tool_functions)}."
         try:
-            return agent.TOOL_FUNCTIONS[name](**args)
+            return self.tool_functions[name](**args)
         except TypeError as e:
             return f"ERROR: wrong arguments for {name}: {e}"
         except Exception as e:

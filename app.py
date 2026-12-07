@@ -120,7 +120,7 @@ def parse_scores(md):
 def render(ev):
     t, text = ev["type"], ev.get("text", "")
     if t == "approval":
-        return  # drawn separately below
+        return  
     if t == "step":
         st.divider()
     elif t == "think":
@@ -142,7 +142,6 @@ def consume(gen, show=True):
             render(ev)
 
 
-# ---------- sidebar ----------
 with st.sidebar:
     st.header("About")
     st.write("Kareer runs a **think → act → observe** agent. It reads your CV and each job post "
@@ -153,7 +152,6 @@ with st.sidebar:
         st.text_input("Groq API key", type="password", key="user_key",
                       help="Used only for this session, never stored.")
 
-# ---------- step 1 & 2: inputs ----------
 cv_text, jobs = None, []
 
 if ss.use_sample:
@@ -207,7 +205,6 @@ else:
     if not cv_text and not jobs:
         st.button("✨ Try with sample data", on_click=lambda: ss.update(use_sample=True))
 
-# ---------- step 3: run ----------
 st.markdown("### 3 · Check my fit")
 running = ss.run is not None and not ss.run.done
 c_run, c_reset, _ = st.columns([2, 1.3, 3])
@@ -228,7 +225,7 @@ if run_clicked:
         ss.log, ss.saved = [], None
         ws = Workspace(cv_text, jobs)
         ss.run = AgentRun(Groq(api_key=get_key()), TASK, get_model(),
-                          tool_functions=ws.functions(), system_prompt=WEB_PROMPT)
+                  tool_functions=ws.functions(), system_prompt=WEB_PROMPT)
         started_now = True
 
 if ss.run is not None:
