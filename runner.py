@@ -15,6 +15,12 @@ class AgentRun:
         self.rate_retries = 0
         self.messages = [{"role": "system", "content": system_prompt or agent.SYSTEM_PROMPT},
                         {"role": "user", "content": task}]
+        self.step = 0
+        self.seen = set()
+        self.queue = []        
+        self.pending = None    
+        self.done = False
+        self.final = None
 
     def advance(self, decision=None):
         """Generator of log events. Returns when finished or when approval is needed.
