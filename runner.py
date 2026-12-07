@@ -4,20 +4,17 @@ Same logic as agent.py, but instead of blocking on input() it PAUSES when a risk
 tool needs approval, so the Streamlit UI can show Approve / Deny buttons.
 """
 import json
+import time
 
 import agent
 
 class AgentRun:
-    def __init__(self, client, task, model, max_steps=12):
+    def __init__(self, client, task, model, max_steps=12, tool_functions=None, system_prompt=None):
         self.client, self.model, self.max_steps = client, model, max_steps
-        self.messages = [{"role": "system", "content": agent.SYSTEM_PROMPT},
-                         {"role": "user", "content": task}]
-        self.step = 0
-        self.seen = set()
-        self.queue = []
-        self.pending = None
-        self.done = False
-        self.final = None
+        self.tool_functions = tool_functions or agent.TOOL_FUNCTIONS
+        self.rate_retries = 0
+        self.messages = [{"role": "system", "content": system_prompt or agent.SYSTEM_PROMPT},
+                        {"role": "user", "content": task}]
 
     def advance(self, decision=None):
         """Generator of log events. Returns when finished or when approval is needed.
@@ -49,7 +46,7 @@ class AgentRun:
                 if name in agent.RISKY:
                     self.pending = (tc, name, args)
                     yield {"type": "approval", "name": name, "args": args}
-                    return  # pause until the human decides
+                    return 
                 key = (name, json.dumps(args, sort_keys=True))
                 if key in self.seen:
                     result = "You already made this exact call. Use the earlier result and move on."
