@@ -1,0 +1,6 @@
+AI Automation Intern - Flowmind (Remote)
+Help us build LLM-powered agents that automate repetitive office tasks.
+You will: write Python tools that call LLM APIs, design prompts, log and evaluate agent behaviour.
+Requirements: Python, comfort with APIs and JSON, interests in LLMs.
+Nice to have: prior ML internship, experience with Groq/OpenAI/Gemini APIs, Git.
+Duration: 3 months, part-time, stipend provided.

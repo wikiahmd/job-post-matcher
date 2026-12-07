@@ -1,0 +1,4 @@
+Senior DevOps Engineer - CloudNine Systems (Karachi, on-site)
+Own our Kubernetes clusters, CI/CD pipelines and Terraform infrastructure on AWS.
+Requirements: 5+ years of DevOps experience, Kubernetes, Terraform, Jenkins, Linux administration, on-call rota.
+Nice to have: CKA certification, Go or Bash scripting.

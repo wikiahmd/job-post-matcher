@@ -1,0 +1,61 @@
+WIQAR AHMED
+Computer Science Student · Software, Game & AI Development
+Islamabad, Pakistan | +92 310-555-7447 | wiqar0001@gmail.com | github.com/wikiahmd | linkedin.com/in/wikiahmd
+
+SUMMARY
+Final-year Computer Science student at the University of London (graduating 2027) and current AI/ML intern at FlyRank. Built projects across 
+full-stack web, C++ software and a 14-intent NLTK chatbot. Seeking a software engineering or machine learning internship.
+
+SKILLS
+Programming Languages: Python, JavaScript, C++, SQL (currently learning Kotlin, React/React Native) 
+Web & Backend: HTML/CSS, Node.js, Express.js, EJS, SQLite, Git/GitHub 
+Data & ML: Pandas, NumPy, SciPy, Jupyter, NLP (NLTK, tokenisation, lemmatisation, stemming) 
+Graphics & Games: p5.js, Matter.js, JUCE Framework, OpenGL (learning) 
+
+WORK EXPERIENCE
+AI Fluency & Machine Learning Intern | FlyRank (Remote) Jun 2026 – Present
+• Completing a 10-week industry programme on applying AI and machine learning to real business workflows. 
+• Audited development workflows, designed an AI delegation framework, and wrote an AI-use policy built on four competencies 
+(Delegation, Description, Discernment, Diligence). 
+• Capstone: building a content refresh opportunity scoring model in Python/Jupyter, tracked with Git. 
+PRO JE CT S
+Yummy Chummy — Food Ordering Chatbot Python · NLTK · Regex
+• Developed a rule-based chatbot with 14 JSON-defined intents; using regex matching with an NLTK fallback (tokenisation, stopword 
+removal, synonym mapping, lemmatisation). 
+• Implemented conversation memory for an itemised basket with totals, and VADER sentiment analysis to detect frustrated users. 
+Event Manager — Full-Stack Web Application Node.js · Express · EJS · SQLite
+• Engineered a three-tier event booking app: organisers create, edit, publish and delete draft events; attendees browse published events 
+and book full-price or concession tickets. 
+• Enforced server-side capacity checks to block overbooking, built a SQL-aggregated sales and parameterised all queries against SQL 
+injection. 
+Otodecks — DJ Application C++ · JUCE · DSP
+• Created a two-deck DJ app with variable-speed resampling (0.5–2x) and a 3-band IIR EQ (200 Hz / 1 kHz / 5 kHz) per deck. 
+• Integrated 8 hot cues per deck, live waveforms, drag-and-drop loading and BPM estimation. Persisted the track library, cues and EQ 
+settings between sessions. 
+Dodgem Arena — Physics Game JavaScript · p5.js · Matter.js
+• Built a Matter.js bumper-car game with four opponent modes distinct car physics (mass, friction, speed and collision-based scoring. 
+• Designed an AI opponent that predicts player position 30 frames ahead, avoids walls via a 100px look-ahead, and flees for 90 frames after 
+collisions. 
+MerkelMain — Cryptocurrency Exchange Simulator C++ · OOP
+• Programmed an order-matching engine that replays about 3,500 order-book entries across 5 trading pairs and settles trades into user 
+wallets. 
+• Extended the simulator with user accounts, CSV-backed wallets, deposits and withdrawals, transaction history, and OHLC candlestick 
+summaries by day, month or year. 
+
+EDUCATION
+BSc Computer Science | Goldsmiths, University of London — Islamabad 2023 – Present
+Key modules: Computational Mathematics (93%), Object-Oriented Programming (84%), Software Design & Development (68%), Fundamentals 
+of Computer Science (67%), Computer Security (64%), Algorithms & Data Structures II (62%) 
+A Levels — Computer Science, Mathematics, Physics, Chemistry | The City School, Peshawar 2021 – 2023
+O Levels — 8 subjects incl. Mathematics, Physics, Computer Science (3 A grades) | The City School, Swat 2020 – 2021 
+
+CERTIFICATIONS
+Google AI Professional Certificate | Google via Coursera 2026 
+Agent Ready Skill Badge | Google Cloud 2025 
+
+LEADERSHIP
+Media Team Lead, The Cafeteria Club (2025): directed peers on poster design for a campus event. 2025
+
+LANGUAGES AND INTERESTS 
+Languages: English (C2), Pashto (C1), Urdu (B2), Arabic (A1), French (A1) 
+Interests: 3D graphics (Blender), game development, chess, football
