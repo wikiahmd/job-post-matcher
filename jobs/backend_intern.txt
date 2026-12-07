@@ -1,5 +1,0 @@
-Junior Backend Developer (Intern-to-Hire) - Lahore Tech Hub (Hybrid)
-You will build REST APIs and server-rendered pages for client projects.
-Requirements: Node.js and Express, SQL databases, Git, basic REST design.
-Nice to have: SQLite/PostgreSQL, templating (EJS/Handlebars), deploying to cloud platforms.
-Duration: 6 months, converts to full-time on good performance.

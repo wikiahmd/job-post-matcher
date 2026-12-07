@@ -1,5 +1,0 @@
-Frontend Developer (React) - PixelForge Studio (Remote)
-Build responsive dashboards for SaaS clients.
-Requirements: 2+ years React, TypeScript, Redux, CSS-in-JS, unit testing with Jest.
-Nice to have: Figma handoff experience, accessibility knowledge.
-Contract: 12 months, full-time hours.

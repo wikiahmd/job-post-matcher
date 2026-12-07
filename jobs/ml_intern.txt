@@ -1,6 +1,0 @@
-Machine Learning Intern - DataBridge Analytics (Remote, Pakistan)
-About: We build forecasting and scoring models for e-commerce clients.
-You will: clean datasets in pandas, train and evaluate scikit-learn models, document experiments in Jupyter.
-Requirements: Python, basic statistics, familiarity with scikit-learn or similar, Git.
-Nice to have: SQL, experience scoring or ranking data.
-Duration: 3 months, paid stipend. Final-year students welcome.
